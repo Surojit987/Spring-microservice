@@ -2,22 +2,26 @@ server:
   port: 8090
 
 spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/ecommerce_auth
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            provider: google
+            client-id: '0dtmhhqtq16mnr4m1dvipfsn7ag790hv.apps.googleusercontent.com'
+            client-secret: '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'
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8090/login/oauth2/code/google"
+            scope:
+              - openid
+              - profile
+              - email
 
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        provider:
+          google:
+            issuer-uri: https://accounts.google.com
 
-    open-in-view: false
+    
   cloud:
     gateway:
       server:
