@@ -8,7 +8,7 @@ spring:
         registration:
           google:
             provider: google
-            client-id: "0dtmhhqtq16mnr4m1dvipfsn7ag790hv.apps.googleusercontent.com"
+            client-id: "63818785026-0dtmhhqtq16mnr4m1dvipfsn7ag790hv.apps.googleusercontent.com"
             client-secret: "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"
             authorization-grant-type: authorization_code
             redirect-uri: "http://localhost:8090/login/oauth2/code/google"
